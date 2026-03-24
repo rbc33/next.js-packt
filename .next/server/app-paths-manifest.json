@@ -1,8 +1,0 @@
-{
-  "/_not-found": "app/_not-found.js",
-  "/add-product/page": "app/add-product/page.js",
-  "/edit-product/[id]/page": "app/edit-product/[id]/page.js",
-  "/product-details/[pname]/page": "app/product-details/[pname]/page.js",
-  "/page": "app/page.js",
-  "/icon/route": "app/icon/route.js"
-}

@@ -1,0 +1,1 @@
+self.__NEXT_FONT_MANIFEST='{"pages":{},"app":{"/Users/ric/code/coursera/master-nextjs/Mastering-NextJS-with-Interview-Questions-and-E-commerce-Project-main/S5 - Source Code/nextjs-5.2/src/app/layout":["static/media/e4af272ccee01ff0-s.p.woff2"]},"appUsingSizeAdjust":true,"pagesUsingSizeAdjust":false}';

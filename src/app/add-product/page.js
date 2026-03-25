@@ -1,24 +1,39 @@
 import sqlite from 'better-sqlite3';
 import { redirect } from 'next/navigation';
-const db = sqlite('products.sqlite');
+// const db = sqlite('products.sqlite')
+import { db } from "@/db"
+import { revalidatePath } from 'next/cache';
 
 export default function AddProduct() {
+    // async function handleSubmit(formData){
+    //     "use server";
+        
+    //     const newProduct = {
+    //         name : formData.get('name'),
+    //         price : formData.get('price'),
+    //         image : formData.get('image')
+    //     }
+        
+    //     db.prepare(
+    //         `INSERT INTO products(name,price,image) VALUES(?,?,?)`
+    //     ).run(newProduct.name, newProduct.price, newProduct.image.name);
+        
+    //     redirect('/');
+    // }
     async function handleSubmit(formData){
         "use server";
-        
-        const newProduct = {
-            name : formData.get('name'),
-            price : formData.get('price'),
-            image : formData.get('image')
-        }
-        
-        db.prepare(
-            `INSERT INTO products(name,price,image) VALUES(?,?,?)`
-        ).run(newProduct.name, newProduct.price, newProduct.image.name);
-
+        const productData = {
+                name : formData.get('name'),
+                price : parseFloat(formData.get('price')),
+                image : formData.get('image').name
+            }
+        await db.products.create({
+            data: productData
+        })
+        revalidatePath("/",'page')
         redirect('/');
     }
-
+    
     return (
         <div style={{ margin: "4em" }}>
             <form 

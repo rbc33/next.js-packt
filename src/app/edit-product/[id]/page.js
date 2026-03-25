@@ -1,9 +1,14 @@
+import { db } from '@/db';
 import sqlite from 'better-sqlite3';
 import { redirect } from 'next/navigation';
-const db = sqlite('products.sqlite');
 
-export default function EditProduct({params}) {
-    const [product] = db.prepare(`SELECT * FROM products WHERE id=?`).all(params.id);
+export default async function EditProduct({params}) {
+    const pId = parseInt(params.id);
+    const product = await db.products.findUnique({
+        where: {
+            id: pId
+        }
+    })
     console.log(product);
 
     async function handleSubmit(formData){
@@ -11,13 +16,14 @@ export default function EditProduct({params}) {
         
         const updatedData = {
             name : formData.get('name'),
-            price : formData.get('price'),
-            image : formData.get('image')
+            price : parseFloat(formData.get('price')),
+            image : formData.get('image').name
         }
 
-        db.prepare(
-            `UPDATE products SET name=?, price=?, image=? WHERE id=?`
-        ).run(updatedData.name, updatedData.price, updatedData.image.name, params.id);
+        await db.products.update({
+            where: {id: pId},
+            data: updatedData
+        })
 
         redirect('/');
     }
